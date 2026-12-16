@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS61C 计算机体系结构 · 中文精读</title>
+<meta name="description" content="UC Berkeley CS61C 官方课程讲义的中文精读版：数制表示、C 语言、浮点数、RISC-V、单周期 CPU、流水线、缓存、并行与虚拟内存。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=1797406962">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script>
+(function(){try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('cs61c-theme')||'auto';if(q){try{localStorage.setItem('cs61c-theme',q);}catch(e){}}var d=t==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.dataset.theme=d;}catch(e){}})();
+</script>
+</head>
+<body class="landing" id="top">
+<header class="topbar topbar-landing">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">61C</span>
+    <span class="brand-text"><strong>计算机体系结构</strong><em>CS61C 中文精读</em></span>
+  </a>
+  <nav class="landing-nav">
+    <a href="#chapters">章节目录</a>
+    <a href="#about">关于本讲义</a>
+    <a href="glossary.html">术语对照</a>
+    <a href="content/misc/rv32i-green-card.html">RV32I 速查卡</a>
+  </nav>
+  <div class="top-actions">
+    <button class="search-btn" id="searchBtn" aria-label="搜索讲义"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>搜索</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn theme-btn" id="themeBtn" aria-label="切换主题"><svg class="i-sun" viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" width="16" height="16"><path d="M16 12.4A6.6 6.6 0 017.6 4a6.6 6.6 0 108.4 8.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+  <div class="hero-copy">
+    <div class="hero-eyebrow"><span class="dot"></span> UC Berkeley · CS 61C · Great Ideas in Computer Architecture</div>
+    <h1 class="hero-title">从<span class="hl">比特</span>到<span class="hl">处理器</span>，<br>把一门体系结构课读透。</h1>
+    <p class="hero-sub">伯克利 CS61C 官方课程讲义的完整中文版。不是摘要，不是二手笔记——是原文逐段翻译，保留每一个推导、每一张图、每一行汇编，术语中英对照。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="content/number-rep/index.html">从第 1 章开始 →</a>
+      <a class="btn btn-ghost" href="#chapters">浏览 12 章目录</a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt>154</dt><dd>节完整讲义</dd></div>
+      <div><dt>12</dt><dd>章知识主线</dd></div>
+      <div><dt>12<span>h</span>03</dt><dd>预计通读时长</dd></div>
+      <div><dt>100<span>%</span></dt><dd>术语中英对照</dd></div>
+    </dl>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-layer art-layer-1"></div>
+    <div class="art-layer art-layer-2"></div>
+    <pre class="art-code">0x003262  <span># berkeley blue</span>
+0xFDB515  <span># california gold</span>
+addi t0, zero, 61
+slli t1, t0, 1
+add  t2, t0, t1</pre>
+  </div>
+  </div>
+</section>
+
+<section class="chapters" id="chapters">
+  <div class="sec-head">
+    <h2 class="sec-title">章节目录</h2>
+    <p class="sec-desc">按课程原顺序排列。左侧数字是原文的章节编号，括号里是这一章在中译本中的预计阅读时长。</p>
+  </div>
+  <div class="ch-grid">
+    <a class="ch-card" href="content/number-rep/index.html" style="--i:0">
+  <div class="ch-top"><span class="ch-num">1</span><span class="ch-bin">0001</span></div>
+  <h3 class="ch-title">数制表示</h3>
+  <p class="ch-desc">二进制、十六进制、无符号与补码</p>
+  <div class="ch-meta"><span>4 节</span><span>31 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/c-basics/index.html" style="--i:1">
+  <div class="ch-top"><span class="ch-num">2</span><span class="ch-bin">0010</span></div>
+  <h3 class="ch-title">C 语言</h3>
+  <p class="ch-desc">编译、指针、栈堆、泛型与函数指针</p>
+  <div class="ch-meta"><span>26 节</span><span>118 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/floating-point/index.html" style="--i:2">
+  <div class="ch-top"><span class="ch-num">3</span><span class="ch-bin">0011</span></div>
+  <h3 class="ch-title">浮点数</h3>
+  <p class="ch-desc">IEEE 754、规格化、特殊值与舍入</p>
+  <div class="ch-meta"><span>6 节</span><span>28 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/rv-intro/index.html" style="--i:3">
+  <div class="ch-top"><span class="ch-num">4</span><span class="ch-bin">0100</span></div>
+  <h3 class="ch-title">RISC-V 汇编</h3>
+  <p class="ch-desc">ISA、算术、访存、分支与过程调用</p>
+  <div class="ch-meta"><span>20 节</span><span>82 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/rv-isa-formats-i/index.html" style="--i:4">
+  <div class="ch-top"><span class="ch-num">5</span><span class="ch-bin">0101</span></div>
+  <h3 class="ch-title">RISC-V 指令格式</h3>
+  <p class="ch-desc">R/I/S/B/J/U 六种指令格式与编码</p>
+  <div class="ch-meta"><span>10 节</span><span>36 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/call/index.html" style="--i:5">
+  <div class="ch-top"><span class="ch-num">6</span><span class="ch-bin">0110</span></div>
+  <h3 class="ch-title">CALL：编译、汇编、链接与加载</h3>
+  <p class="ch-desc">汇编器、链接器、加载器与翻译层次</p>
+  <div class="ch-meta"><span>6 节</span><span>22 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/sds-intro/index.html" style="--i:6">
+  <div class="ch-top"><span class="ch-num">7</span><span class="ch-bin">0111</span></div>
+  <h3 class="ch-title">同步数字系统</h3>
+  <p class="ch-desc">晶体管、组合逻辑、时序、FSM</p>
+  <div class="ch-meta"><span>17 节</span><span>72 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/datapath/index.html" style="--i:7">
+  <div class="ch-top"><span class="ch-num">8</span><span class="ch-bin">1000</span></div>
+  <h3 class="ch-title">单周期 CPU</h3>
+  <p class="ch-desc">数据通路逐条指令搭建，控制信号与时序</p>
+  <div class="ch-meta"><span>12 节</span><span>68 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/pipeline/index.html" style="--i:8">
+  <div class="ch-top"><span class="ch-num">9</span><span class="ch-bin">1001</span></div>
+  <h3 class="ch-title">流水线</h3>
+  <p class="ch-desc">五级流水线、三类冒险与性能定律</p>
+  <div class="ch-meta"><span>12 节</span><span>59 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/caches-intro/index.html" style="--i:9">
+  <div class="ch-top"><span class="ch-num">10</span><span class="ch-bin">1010</span></div>
+  <h3 class="ch-title">缓存</h3>
+  <p class="ch-desc">AMAT、三种映射、缺失与分块优化</p>
+  <div class="ch-meta"><span>13 节</span><span>76 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/parallel-performance/index.html" style="--i:10">
+  <div class="ch-top"><span class="ch-num">11</span><span class="ch-bin">1011</span></div>
+  <h3 class="ch-title">性能与并行编程</h3>
+  <p class="ch-desc">Amdahl、SIMD、OpenMP、一致性与锁</p>
+  <div class="ch-meta"><span>19 节</span><span>90 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a><a class="ch-card" href="content/vm/index.html" style="--i:11">
+  <div class="ch-top"><span class="ch-num">12</span><span class="ch-bin">1100</span></div>
+  <h3 class="ch-title">虚拟内存</h3>
+  <p class="ch-desc">页表、TLB 与完整存储层次</p>
+  <div class="ch-meta"><span>7 节</span><span>41 分钟</span></div>
+  <div class="ch-line" aria-hidden="true"></div>
+</a>
+  </div>
+  <div class="appendix-strip">
+    <span class="ap-label">附录</span>
+    <a class="ap-link" href="content/misc/rv32i-green-card.html">RV32I 速查卡 <span>指令表、寄存器与调用约定</span></a>
+    <a class="ap-link" href="glossary.html">术语中英对照 <span>全部技术名词</span></a>
+    <a class="ap-link" href="content/reference.html">参考文献 <span>原讲义引用来源</span></a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="sec-head">
+    <h2 class="sec-title">关于本讲义</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-copy content">
+      <h2 id="h1">计算机体系结构中的伟大思想<a class="h-anchor" href="#h1" aria-hidden="true">#</a></h2>
+<p>这是 UC Berkeley <a href="https://cs61c.org/">计算机体系结构中的伟大思想</a>课程的课程讲义。</p>
+<p><strong>作者：<a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/yanlisa.html">Lisa Yan</a>，以及历届无数位 CS 61C 教师。编写于 2026 年春季。</strong></p>
+<h2 id="h2">写给 61C 的同学：这份讲义该怎么用<a class="h-anchor" href="#h2" aria-hidden="true">#</a></h2>
+<p>这套课程讲义涵盖了课堂上以及课程其他环节里你需要掌握的内容。你可以一边做课程作业，一边把它们当作参考资料。</p>
+<ul><li><p>来上课，先抓住高层次的思路。然后再读这份课程讲义。也可以反过来：先快速浏览讲义，再来上课提问。</p></li></ul>
+<ul><li><p>参加讨论课（discussion section）之前，先做一做课前检查练习（precheck exercises）。这些练习都附有解答。</p></li><li><p>课堂不会把每一个主题都讲到。我们始终建议你读课程讲义。</p></li></ul>
+<p>截至 2026 年春季，这份课程讲义仍在积极编写中。
+<!-- 受课程团队精力所限，我们有时可能来不及写讲义，那时会改为让你去看课堂幻灯片。 --></p>
+<div class="callout warning in-warning"><div class="co-head"><span class="co-icon" aria-hidden="true">⚠</span><span class="co-title">请帮我们修正勘误！</span></div><div class="co-body"><p>如果你在我们的初稿里发现了错误，请发邮件到 cs61c@，或者在 <a href="https://github.com/61c-teach/course-notes">GitHub</a> 上提一个 issue／提交一个 pull request。</p>
+<p>如果某个 PR 或 issue 能把同一个课程单元里多个页面的潜在修改集中在一起，我们会非常感激！</p></div></div>
+<h2 id="h3">教材<a class="h-anchor" href="#h3" aria-hidden="true">#</a></h2>
+<p>参见我们的<a href="content/reference.html#sec-textbook">参考文献页面</a>。</p>
+<h2 id="h4">许可协议<a class="h-anchor" href="#h4" aria-hidden="true">#</a></h2>
+<p>本书内容按以下许可协议免费提供阅读：
+<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)</a></p>
+<h2 id="h5">致谢<a class="h-anchor" href="#h5" aria-hidden="true">#</a></h2>
+<p>我们要向多年来为 CS 61C 课程材料做出贡献的许许多多任课教师和助教致以最深的谢意。特别感谢 <a href="http://cs61c.org/fa20">CS 61C Fall 2020</a> 的任课教师 Dan Garcia 教授和 Bora Nikolic 教授，他们录制了用于搭建这份讲义的高质量视频。凡是有对应视频的地方，我们都给出了链接。同样特别感谢 John Wawrzynek 教授，他在 2000 年代初写下了关于同步数字设计（Synchronous Digital Design）的讲义。</p>
+    </div>
+    <aside class="about-side">
+      <div class="note-card">
+        <h3>怎么用这份讲义</h3>
+        <ol>
+          <li>按章节顺序读。每一节都对应原文一节，标题编号一致。</li>
+          <li>术语首次出现写成「中文（English）」，后面直接用中文；不确定时查<a href="glossary.html">术语对照表</a>。</li>
+          <li>每页右下角的「英文原文 ↗」直达伯克利原站，可逐句核对。</li>
+          <li>代码块可一键复制，右侧有本页目录，搜索支持 ⌘K / Ctrl+K。</li>
+        </ol>
+      </div>
+      <div class="note-card note-card-quiet">
+        <h3>翻译原则</h3>
+        <p>只做语言转换，不做内容增删：原文的段落数、图注、表格、公式、代码、练习题全部保留，顺序不变。术语用「中文（English）」标注一次，之后统一用中文；汇编指令、寄存器名、函数名、地址等专有记号一律保留原文。</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <p>基于 <a href="https://notes.cs61c.org/" target="_blank" rel="noopener">notes.cs61c.org</a> 翻译整理 ·
+  原文作者 CS 61C Staff（Lisa Yan 等）· 原文许可 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></p>
+  <p class="foot-fine">本中文版仅用于个人学习，不用于商业用途；如与原站表述冲突，以英文原文为准。</p>
+</footer>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-panel" role="dialog" aria-label="搜索讲义">
+    <div class="search-field">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、术语、代码…" autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="search-results" id="searchResults"><p class="search-hint">输入关键词，回车打开第一条结果</p></div>
+    <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span id="searchCount"></span></div>
+  </div>
+</div>
+<script>window.__ROOT__='';</script>
+<script src="assets/katex/katex.min.js" defer></script>
+<script src="assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="assets/site.js?v=1797406024" defer></script>
+</body>
+</html>

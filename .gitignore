@@ -1,0 +1,6 @@
+.DS_Store
+.chrome-profile/
+.chrome-home/
+.tmpchrome/
+.shots/
+*.log
