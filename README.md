@@ -1,5 +1,8 @@
 # CS61C 计算机体系结构 · 中文精读
 
+> **在线阅读：<https://huahaoya7737.github.io/cs61c_zh_notes/>**
+> 源码仓库：<https://github.com/huahaoya7737/cs61c_zh_notes>（`main` = 源码，`gh-pages` = 成品站）
+
 UC Berkeley **CS 61C: Great Ideas in Computer Architecture** 官方课程讲义（[notes.cs61c.org](https://notes.cs61c.org/)）的完整中文版，重排成一个可以直接阅读的静态网站。
 
 不是摘要，不是二手笔记：**逐段翻译**，保留原文的每一个推导、每一张图、每一张真值表、每一行汇编，术语首次出现写成「中文（English）」，之后统一用中文；指令、寄存器名、代码、公式、地址一律保留原样。
